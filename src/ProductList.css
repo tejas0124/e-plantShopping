@@ -46,6 +46,7 @@ body {
     width: 100vw;
     align-items: center;
     justify-content: center;
+    padding-top: 20px;
 }
 .product-list {
     display: flex;
@@ -57,6 +58,7 @@ body {
     width: 100%;
     align-items: center;
     justify-content: center;
+    margin-top: 20px
 }
 
 /* Product Card */
@@ -66,12 +68,12 @@ body {
     margin-bottom: 20px;
     padding: 20px;
     background-color: #fff;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    border: 1px solid #0000000f;
+    border-radius: 16px;
     text-align: center;
     position: relative;
-    
     gap: 20px;
+    box-shadow: 0 8px 32px #0000001F
 }
 
 /* Pseudo-classes - Hover effect on product button */
@@ -84,6 +86,8 @@ body {
 .product-title {
     font-weight: bold;
     margin-bottom: 10px;
+    margin-top: 10px;
+    text-align: center;
 }
 
 .product-price {
@@ -156,7 +160,6 @@ body {
 .luxury {
     display: flex;
     align-items: center;
-    justify-content: center;
     width: 650px;
     font-size: 19px;
 }
@@ -175,11 +178,10 @@ body {
 .plantname_heading{
    display: flex;
    align-items: center;
-   justify-content: center;
     /* background-color: yellow; */
 }
 .plant_heading{
-    width: 400px;
+    width: 300px;
     text-align: center;
     margin: 20px;
     border: 1px solid rgb(5, 4, 4);
@@ -209,6 +211,7 @@ body {
     margin: 4px 2px;
     transition-duration: 0.4s;
     cursor: pointer;
+    border-radius: 8px;
   }
   
   .product-button:hover {

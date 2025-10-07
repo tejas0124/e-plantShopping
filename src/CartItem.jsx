@@ -9,35 +9,52 @@ const CartItem = ({ onContinueShopping }) => {
 
   // Calculate total amount for all products in the cart
   const calculateTotalAmount = () => {
- 
+    let total = 0
+    console.log("CartItems", cart)
+    cart.forEach((item, index) => {
+        console.log("Item", item)
+        const {quantity, cost} = item
+        total += parseFloat(cost.substring(2)) * quantity
+    })
+    console.log("total", total)
+    return total
   };
 
   const handleContinueShopping = (e) => {
-   
+    onContinueShopping(e)
   };
 
 
 
   const handleIncrement = (item) => {
+    dispatch(updateQuantity({name: item.name, quantity: item.quantity + 1}))
   };
 
   const handleDecrement = (item) => {
-   
+    if(item.quantity > 0){
+      dispatch(updateQuantity({name: item.name, quantity: item.quantity - 1}))
+    }
   };
 
   const handleRemove = (item) => {
+    dispatch(removeItem(item.name))
   };
 
   // Calculate total cost based on quantity for an item
   const calculateTotalCost = (item) => {
+    return parseFloat(item.cost.substring(2)) * item.quantity
   };
+
+  const handleCheckout = () => {
+    alert('Functionality to be added for future reference');
+  }
 
   return (
     <div className="cart-container">
       <h2 style={{ color: 'black' }}>Total Cart Amount: ${calculateTotalAmount()}</h2>
       <div>
-        {cart.map(item => (
-          <div className="cart-item" key={item.name}>
+        {cart.map((item, index) => (
+          <div className="cart-item" key={item.name} style={{borderTopRightRadius: index === 0 ? "16px" : "0px", borderTopLeftRadius:  index === 0 ? "16px" : "0px", borderBottomRightRadius:  index + 1 === cart.length ? "16px" : "0px", borderBottomLeftRadius: index + 1 === cart.length ? "16px" : "0px" }}>
             <img className="cart-item-image" src={item.image} alt={item.name} />
             <div className="cart-item-details">
               <div className="cart-item-name">{item.name}</div>
@@ -57,7 +74,7 @@ const CartItem = ({ onContinueShopping }) => {
       <div className="continue_shopping_btn">
         <button className="get-started-button" onClick={(e) => handleContinueShopping(e)}>Continue Shopping</button>
         <br />
-        <button className="get-started-button1">Checkout</button>
+        <button className="get-started-button1" onClick={handleCheckout}>Checkout</button>
       </div>
     </div>
   );
